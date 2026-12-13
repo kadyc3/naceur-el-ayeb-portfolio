@@ -98,7 +98,7 @@ export default function Hero() {
             <div className="relative border border-white/15 p-2.5">
               <div className="relative aspect-[4/5] overflow-hidden bg-forest/25">
                 <img
-                  src="/images/photo_naceur.jpeg"
+                  src="/naceur-el-ayeb-portfolio/images/photo_naceur.jpeg"
                   alt={t.hero.portraitAlt}
                   className="h-full w-full object-cover object-[center_18%]"
                 />
