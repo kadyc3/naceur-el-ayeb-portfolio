@@ -7,6 +7,7 @@ import { asset } from '../lib/asset'
 import { oralCommunications as talksEn, publications as pubsEn } from './cv'
 import type {
   LeadershipItem,
+  ScientificVisit,
   Publication,
   ResearchArea,
   ResearchProject,
@@ -476,6 +477,350 @@ export const oralCommunications: Talk[] = talksEn.map((talk) => ({
   ...talk,
   place: talk.place.replace('Tunisia', 'Tunisie'),
 }))
+
+// Section du CV « Organisation des visites & excursions scientifiques (60) » :
+// 45 entrées qui décrivent 60 visites et excursions, dans l'ordre du CV.
+export const scientificVisits: ScientificVisit[] = [
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite de la STEP de l'ONAS de Mahdia",
+    place: 'ONAS, Mahdia',
+    detail: "Masters GTVD et TA · 29 étudiants · avec Dr Samia Layouni · 4 décembre 2026",
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite du laboratoire de bioprocédés de l'environnement du Centre de Biotechnologie de Sfax",
+    place: 'CBS, Sfax',
+    detail: "Masters GTVD et ECOSEV · 13 étudiants · Pr Med Chamkha et Dr Ines Dahmen · 25 novembre 2026",
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: 'Visite de la société ValoFish',
+    place: 'Sidi El Hani',
+    detail: 'Masters GTVD et ECOSEV · 16 étudiants · avec Dr Ines Dahmen · 24 novembre 2026',
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: 'Visite de la société textile MAHDCO',
+    place: 'Mahdia',
+    detail: '2e année Licence BT · 21 étudiants · CEO Adnene Hamza · 21 novembre 2026',
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite de la station ONAS de Mahdia pour les experts canadiens",
+    place: 'ONAS, Mahdia',
+    detail: 'Projet CiCan · Miriam Alonso et Joannie Perron · 20 octobre 2026',
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite de la station ONAS de Mahdia pour les experts canadiens",
+    place: 'ONAS, Mahdia',
+    detail: 'Projet CiCAN · Myriam Alonso et Yannick Cabassu · 12 juin 2026',
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: 'Visite du Centre de Biotechnologie de Borj Cedria (CBBC)',
+    place: 'Borj Cedria',
+    detail: "1re année Master Pro. TA · 23 étudiantes · 21 avril 2026",
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite du Centre Technique de l'Agriculture Biologique (CTAB)",
+    place: 'Chott Meriem',
+    detail: "1re année Master Pro. TA · 23 étudiantes · 21 avril 2026",
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: 'Visite sur terrain à Oued Hamdoun',
+    place: 'Oued Hamdoun, Sousse',
+    detail: '1re année Master Pro. GTVD · 11 étudiants · avec Dr Sameh ElKribi · 7 avril 2026',
+  },
+  {
+    year: 2026,
+    role: 'organisation',
+    title: "Visite scientifique de l'hôtel des insectes et du laboratoire de culture in vitro",
+    place: 'CRRHAB, Chott Meriem',
+    detail:
+      '2e année Licence Biotechnologie · 14 étudiantes · Dr Ikbal Chaieb et Dr Chokri Bayoudh · 31 mars 2026',
+  },
+  {
+    year: 2025,
+    role: 'organisation',
+    title: 'Visite de la société Draxlmaier',
+    place: 'El Jem',
+    detail: 'Étudiants Licence et Master · 13 étudiants · OIT Mahdia · 28 novembre 2025',
+  },
+  {
+    year: 2025,
+    role: 'organisation',
+    title: 'Visite des laboratoires du CERTE (Centre de Recherche en Technologie des eaux)',
+    place: 'Borj Cedria',
+    detail: "1re année Master Pro. TA · 29 étudiantes · avec Dr Imen Khouni · 12 novembre 2025",
+  },
+  {
+    year: 2025,
+    role: 'participation',
+    title: 'Visite de la société CLM (Vitalait) : chaînes de production du lait UHT et STEP',
+    place: 'Mahdia',
+    detail: 'Avec les experts canadiens · Foued Landolsi, projet CICan · 16 octobre 2025',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title: "Visite de la nouvelle station ONAS de Mahdia",
+    place: 'ONAS, Mahdia',
+    detail: '2e année Master ECOSEV · 6 étudiantes · 18 décembre 2024',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title: 'Visite de la Société de Fibres Polyester du Centre (SFPC)',
+    place: 'Oued Gharraf, Mahdia',
+    detail:
+      '1re année GTVD et ECOSEV · 19 étudiantes · Dr Samia Layouni et Dr Rania El Ayeb · 25 novembre 2024',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title: "Visite de la Foire Internationale de Sousse de l'Agriculture et de l'Industrie Agroalimentaire (AGROMED 2024)",
+    place: 'Sousse',
+    detail: '1re et 2e année Master Technologie Alimentaire · 30 étudiants · 16 novembre 2024',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title: 'Visite scientifique à une parcelle biologique et à une parcelle biodynamique',
+    place: 'Chorbane',
+    detail: '1re année Master TA · 10 étudiants · Youssef Azabou, CRDA Mahdia · 20 avril 2024',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title:
+      "Visite scientifique des parcelles d'agriculture biologique, des serres vitrées et des laboratoires de culture in vitro et de phytopathologie",
+    place: 'CRRHAB, Chott Meriem',
+    detail: '2e année Licence Biotechnologie · 27 étudiants · 17 avril 2024',
+  },
+  {
+    year: 2024,
+    role: 'organisation',
+    title:
+      'Visite scientifique de la STEP de la Centrale Laitière de Mahdia (traitement biologique des eaux usées)',
+    place: 'Vitalait, Mahdia',
+    detail: '1re année Master ECOSEV · 6 étudiants · 2 avril 2024',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: "Visite de la nouvelle station ONAS de Mahdia",
+    place: 'ONAS, Mahdia',
+    detail: '2e année Master ECOSEV · 14 étudiantes · 9 décembre 2023',
+  },
+  {
+    year: 2023,
+    count: 2,
+    role: 'organisation',
+    title: 'Visites sur terrain au Lac Ben Ghayadha',
+    place: 'Mahdia',
+    detail:
+      '2e année Master ECOSEV · 13 étudiantes · avec Dr Rym Zakhama-Sraieb et le bureau SERAH · 23 et 29 novembre 2023',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: "Visite sur terrain à l'unité pilote de compostage de la municipalité de Mahdia",
+    place: 'Mahdia',
+    detail: '2e année Master ECOSEV · 14 étudiantes · 9 octobre 2023',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: 'Visite scientifique de la société Bio-Algues Tunisie',
+    place: 'El Alia, Ksour Essef',
+    detail: '3e année Licence Biotechnologie, PFA · 2 étudiantes · Dr Youssef Krichen · 25 avril 2023',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: 'Visite scientifique de la STEP de Vitalait (traitement biologique des eaux usées)',
+    place: 'Vitalait, Mahdia',
+    detail: '1re année Master ECOSEV · 14 étudiants · 18 avril 2023',
+  },
+  {
+    year: 2023,
+    count: 2,
+    role: 'organisation',
+    title: 'Visites scientifiques sur l’agriculture biologique au CTAB et au laboratoire central d’analyses (LCAE)',
+    place: 'Chott Meriem et Sousse',
+    detail: '1re année Master ECOSEV · 14 étudiants · 13 avril 2023',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: 'Visite scientifique de la société textile SITEX (traitement biologique des eaux usées)',
+    place: 'Ksar Helal',
+    detail: '1re année Master ECOSEV · 14 étudiants · 11 avril 2023',
+  },
+  {
+    year: 2023,
+    role: 'organisation',
+    title: "Visite scientifique de la station d'osmose inverse GOUNAT",
+    place: 'Sidi Alouane',
+    detail: '3e année Licence Sciences des matériaux · 2 étudiantes · 6 avril 2023',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title:
+      "Visite scientifique du Centre International des Technologies de l'Environnement de Tunis (CITET)",
+    place: 'Tunis',
+    detail:
+      '2e année Master GTVD et ECOSEV · 17 étudiants · valorisation organique des déchets · 27 octobre 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: 'Visite scientifique de la société Zouila',
+    place: 'Mahdia',
+    detail:
+      '1re année Master GTVD et ECOSEV · 21 étudiants · avec Pr Wacef Ben Salem · 26 avril 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: 'Visite scientifique à une huilerie biologique et à une parcelle biodynamique',
+    place: 'Chorbane',
+    detail:
+      '1re année Master TA · 13 étudiants · CRDA Mahdia et CTAB Chott Meriem · 19 avril 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: 'Visite scientifique de la société Bio-Algues Tunisie',
+    place: 'El Alia, Ksour Essef',
+    detail:
+      '1re année Master TA · 17 étudiants · Dr Youssef Krichene et Dr Sonia Aroui · 12 avril 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: "Visite scientifique de la STEP de l'ONAS à Rejiche",
+    place: 'Rejiche, Mahdia',
+    detail: '1re année Master GTVD · 12 étudiants · avec Dr Khaled Hamdene · 4 avril 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title:
+      'Visite des structures d’appui à l’entrepreneuriat (API, centres d’affaires, pépinière d’entreprises)',
+    place: 'Mahdia',
+    detail: '3e année Licence Biotechnologie et Master · 20 étudiants · 31 mars 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: 'Visite scientifique des laboratoires de culture in vitro et de phytopathologie',
+    place: 'CRRHAB, Chott Meriem',
+    detail: '2e année Licence Biotechnologie · 23 étudiants · 2 mars 2022',
+  },
+  {
+    year: 2022,
+    role: 'organisation',
+    title: 'Visite scientifique des parcelles de cultures maraîchères et d’arboriculture BIO du CTAB',
+    place: 'Chott Meriem',
+    detail: '1re année Master Technologies Alimentaires · 14 étudiants · 1er mars 2022',
+  },
+  {
+    year: 2021,
+    role: 'organisation',
+    title:
+      "Visite scientifique du laboratoire d'analyses d'eau et du sol du CRDA (valorisation organique)",
+    place: 'CRDA, Mahdia',
+    detail: '2e année Master GTVD · 16 étudiants · 19 novembre 2021',
+  },
+  {
+    year: 2021,
+    role: 'organisation',
+    title: "Visite scientifique de l'unité de compostage du CTAB (valorisation organique)",
+    place: 'CTAB, Chott Meriem',
+    detail: '2e année Master GTVD et ECOSEV · 30 étudiants · 17 novembre 2021',
+  },
+  {
+    year: 2019,
+    count: 2,
+    role: 'organisation',
+    title: "Excursions scientifiques d'écologie et d'environnement au Parc National Djebel Zaghouan",
+    place: 'Djebel Zaghouan',
+    detail: '1re année Licence Appliquée en Biotechnologie · 45 étudiants · avec M. Rjiba Fethi · 20 et 28 avril 2019',
+  },
+  {
+    year: 2019,
+    role: 'organisation',
+    title: 'Visite scientifique du CITET (technologies de traitement des effluents industriels)',
+    place: 'Tunis',
+    detail: '1re année Master GTVD · 24 étudiants · 4 mars 2019',
+  },
+  {
+    year: 2021,
+    count: 4,
+    role: 'organisation',
+    title: 'Visites scientifiques de la STEP de Vitalait (épuration des effluents)',
+    place: 'Vitalait, Mahdia',
+    detail:
+      'Masters BACQP2 et TA, 45 étudiants, 21 et 28 novembre 2018 ; Master GTVD, 24 étudiants, 20 février 2019 ; Master ECOSEV, 11 étudiants, 20 avril 2021',
+  },
+  {
+    year: 2018,
+    role: 'participation',
+    title: 'Excursion scientifique de botanique au Parc National Djebel Zaghouan',
+    place: 'Djebel Zaghouan',
+    detail:
+      '2e année Licence Fondamentale en Sciences du Vivant · 82 étudiants · avec Pr Skhiri Fethia · 21 avril 2018 · ISBM',
+  },
+  {
+    year: 2018,
+    count: 4,
+    role: 'organisation',
+    title: "Excursions scientifiques d'écologie et de biologie végétale au Parc National d'Ichkeul",
+    place: 'Ichkeul, Bizerte',
+    detail:
+      '1re année Licence Appliquée en Biotechnologie · 55 étudiants · avec M. Fethi Rjiba · 16 avril et 6 mai 2016 ; 29 avril 2017 ; 12 mai 2018',
+  },
+  {
+    year: 2014,
+    role: 'participation',
+    title: 'Excursion scientifique de botanique à la forêt de Aïn Draham',
+    place: 'Tabarka',
+    detail:
+      '3e année Licence Fondamentale en Sciences du Vivant · 110 étudiants · avec Pr Skhiri Fethia · 20 avril 2014 · ISBM',
+  },
+  {
+    year: 2013,
+    role: 'participation',
+    title: 'Excursion scientifique de botanique au Parc National de Bouhedma',
+    place: 'Sidi Bouzid',
+    detail:
+      '2e année Licence Fondamentale en Sciences du Vivant · 110 étudiants · avec Pr Skhiri Fethia · 7 avril 2013 · ISBM',
+  },
+  {
+    year: 2014,
+    count: 7,
+    role: 'organisation',
+    title: "Excursions scientifiques d'écologie végétale au Parc National d'Ichkeul",
+    place: 'Ichkeul, Bizerte',
+    detail:
+      '2e année Licence Fondamentale en Sciences du Vivant · 110 étudiants · avec Pr Skhiri Fethia et M. Doggui Mahmoud · 27 novembre et 4 décembre 2011 ; 25 novembre et 2 décembre 2012 ; 6 avril, 30 novembre et 7 décembre 2014 · ISBM-ANPE',
+  },
+]
 
 export const academicActivities = [
   { value: '173', label: 'Congrès, séminaires et événements suivis' },

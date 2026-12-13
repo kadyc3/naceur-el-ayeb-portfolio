@@ -138,6 +138,25 @@ const en = {
       empty: "No poster matches this search.",
       resetFilters: "Reset filters",
     },
+    visits: "Scientific visits and excursions",
+    visitsIntro:
+      "Field visits and excursions organised for students since 2011: wastewater and composting plants, research centres, companies and protected areas.",
+    visitOrganisation: "Organised",
+    visitParticipation: "Participated",
+    visitsTools: {
+      searchLabel: "Search visits",
+      searchPlaceholder: "Search site, partner or programme",
+      clearSearch: "Clear visit search",
+      yearLabel: "Filter visits by year",
+      yearAll: "All years",
+      clearAll: "Clear filters",
+      count: (entries: number, visits: number, query: string) =>
+        `${entries} ${entries === 1 ? "record" : "records"} · ${visits} ${
+          visits === 1 ? "visit" : "visits"
+        }${query ? ` for “${query}”` : ""}`,
+      empty: "No visit matches this search.",
+      resetFilters: "Reset filters",
+    },
   },
   gallery: {
     eyebrow: "Gallery",
@@ -318,6 +337,25 @@ const fr: Ui = {
       count: (n: number, query: string) =>
         `${n} ${n === 1 ? "affiche" : "affiches"}${query ? ` pour « ${query} »` : ""}`,
       empty: "Aucune affiche ne correspond à cette recherche.",
+      resetFilters: "Réinitialiser les filtres",
+    },
+    visits: "Visites et excursions scientifiques",
+    visitsIntro:
+      "Visites sur le terrain et excursions organisées pour les étudiants depuis 2011 : stations d'épuration et de compostage, centres de recherche, entreprises et espaces protégés.",
+    visitOrganisation: "Organisée",
+    visitParticipation: "Participation",
+    visitsTools: {
+      searchLabel: "Rechercher dans les visites",
+      searchPlaceholder: "Site, partenaire ou formation",
+      clearSearch: "Effacer la recherche de visites",
+      yearLabel: "Filtrer les visites par année",
+      yearAll: "Toutes les années",
+      clearAll: "Effacer les filtres",
+      count: (entries: number, visits: number, query: string) =>
+        `${entries} ${entries === 1 ? "entrée" : "entrées"} · ${visits} ${
+          visits === 1 ? "visite" : "visites"
+        }${query ? ` pour « ${query} »` : ""}`,
+      empty: "Aucune visite ne correspond à cette recherche.",
       resetFilters: "Réinitialiser les filtres",
     },
   },

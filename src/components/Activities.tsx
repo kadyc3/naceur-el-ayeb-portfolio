@@ -5,7 +5,7 @@ import { ClearButton, SearchField, SortButton, YearSelect } from './ListTools'
 import { Reveal } from './ui'
 export default function Activities() {
   const { cv, t } = useLang()
-  const { academicActivities, memberships, oralCommunications, posters, peerReview } = cv
+  const { academicActivities, memberships, oralCommunications, posters, peerReview, scientificVisits } = cv
 
   const [posterQuery, setPosterQuery] = useState('')
   const [posterYear, setPosterYear] = useState<'all' | number>('all')
@@ -37,6 +37,37 @@ export default function Activities() {
     setPosterQuery('')
     setPosterYear('all')
   }
+
+  const [visitQuery, setVisitQuery] = useState('')
+  const [visitYear, setVisitYear] = useState<'all' | number>('all')
+
+  const visitYears = useMemo(
+    () => Array.from(new Set(scientificVisits.map((visit) => visit.year))).sort((a, b) => b - a),
+    [scientificVisits],
+  )
+
+  const visibleVisits = useMemo(() => {
+    const q = normalize(visitQuery.trim())
+    return scientificVisits
+      .filter((visit) => (visitYear === 'all' ? true : visit.year === visitYear))
+      .filter((visit) => {
+        if (!q) return true
+        return normalize(
+          [visit.title, visit.place, visit.detail, String(visit.year), visit.role].join(' '),
+        ).includes(q)
+      })
+      .sort((a, b) => b.year - a.year)
+  }, [scientificVisits, visitQuery, visitYear])
+
+  const visitFiltersActive = visitQuery.trim() !== '' || visitYear !== 'all'
+
+  const clearVisitFilters = () => {
+    setVisitQuery('')
+    setVisitYear('all')
+  }
+
+  const countVisits = (list: typeof scientificVisits) =>
+    list.reduce((sum, visit) => sum + (visit.count ?? 1), 0)
 
   return (
     <section id="activities" className="texture bg-ivory" aria-labelledby="activities-title">
@@ -200,6 +231,83 @@ export default function Activities() {
               </ul>
             </Reveal>
           </div>
+        </div>
+
+        <div className="mt-16 border-t border-navy/12 pt-10">
+          <Reveal>
+            <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
+              <h3 className="label flex items-baseline gap-2 text-forest lg:col-span-7">
+                {t.activities.visits}
+                <span className="text-charcoal/35">({countVisits(scientificVisits)})</span>
+              </h3>
+              <p className="text-[0.8125rem] leading-relaxed text-charcoal/55 lg:col-span-5">
+                {t.activities.visitsIntro}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-6 flex flex-col gap-3 border-y border-navy/12 py-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <SearchField
+              id="visit-search"
+              label={t.activities.visitsTools.searchLabel}
+              placeholder={t.activities.visitsTools.searchPlaceholder}
+              value={visitQuery}
+              onChange={setVisitQuery}
+              clearLabel={t.activities.visitsTools.clearSearch}
+              className="w-full sm:w-64"
+            />
+            <YearSelect
+              id="visit-year"
+              label={t.activities.visitsTools.yearLabel}
+              allLabel={t.activities.visitsTools.yearAll}
+              value={visitYear}
+              years={visitYears}
+              onChange={setVisitYear}
+              className="w-full sm:w-32"
+            />
+            <ClearButton
+              onClick={clearVisitFilters}
+              label={t.activities.visitsTools.clearAll}
+              disabled={!visitFiltersActive}
+            />
+          </div>
+
+          <p className="mt-3 mb-5 text-[0.75rem] tracking-wide text-charcoal/45" role="status" aria-live="polite">
+            {t.activities.visitsTools.count(visibleVisits.length, countVisits(visibleVisits), visitQuery)}
+          </p>
+
+          {visibleVisits.length === 0 ? (
+            <div className="border border-dashed border-navy/20 px-6 py-12 text-center">
+              <p className="font-serif text-lg text-navy">{t.activities.visitsTools.empty}</p>
+              <button
+                type="button"
+                onClick={clearVisitFilters}
+                className="mt-3 text-[0.8125rem] text-forest underline decoration-gold/60 underline-offset-4 hover:text-navy"
+              >
+                {t.activities.visitsTools.resetFilters}
+              </button>
+            </div>
+          ) : (
+            <ul className="grid gap-x-12 lg:grid-cols-2">
+              {visibleVisits.map((visit, index) => (
+                <Reveal as="li" key={`${visit.year}-${visit.title}-${index}`} delay={Math.min(index, 8) * 20}>
+                  <article className="border-b border-navy/10 py-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h4 className="max-w-[26rem] text-[0.9375rem] leading-snug text-navy">{visit.title}</h4>
+                      <span className="font-serif text-[0.8125rem] text-gold">{visit.year}</span>
+                    </div>
+                    <p className="mt-1 text-[0.6875rem] tracking-[0.08em] text-charcoal/45 uppercase">
+                      {visit.role === 'organisation'
+                        ? t.activities.visitOrganisation
+                        : t.activities.visitParticipation}{' '}
+                      · {visit.place}
+                    </p>
+                    <p className="mt-1 text-[0.75rem] leading-relaxed text-charcoal/55">{visit.detail}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>
