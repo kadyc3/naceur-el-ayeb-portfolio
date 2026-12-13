@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#0C2A22"/>
+  <path d="M32 50V30" stroke="#B49562" stroke-width="1.5"/>
+  <path d="M32 34c0-7 5-12 12-13-1 8-5 12-12 13z" fill="#3F8B6C" stroke="#3F8B6C" stroke-width="1"/>
+  <path d="M32 40c0-6-4-10-10-11 1 7 4 10 10 11z" fill="#B49562" opacity=".85"/>
+  <text x="32" y="24" font-family="Georgia, serif" font-size="15" fill="#F5F4EC" text-anchor="middle">NA</text>
+</svg>

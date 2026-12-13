@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Deep forest-green palette (token names kept from the first version). */
+@theme {
+  --color-navy: #0c2a22;
+  --color-navy-soft: #144034;
+  --color-forest: #2f6f55;
+  --color-forest-soft: #438b6c;
+  --color-ivory: #f5f4ec;
+  --color-ivory-deep: #e9e7da;
+  --color-gold: #b49562;
+  --color-gold-soft: #d8c49b;
+  --color-charcoal: #1e2a25;
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Source Sans 3", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .rule-gold::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Fine paper texture for the ivory sections, kept very subtle. */
+.texture {
+  background-image:
+    radial-gradient(1200px 500px at 80% -10%, rgba(47, 111, 85, 0.09), transparent 70%),
+    radial-gradient(900px 400px at 0% 10%, rgba(180, 149, 98, 0.08), transparent 65%);
+}
+
+/* Same idea on the dark green sections. */
+.texture-dark {
+  background-image:
+    radial-gradient(1100px 500px at 85% -10%, rgba(216, 196, 155, 0.13), transparent 70%),
+    radial-gradient(900px 450px at 0% 100%, rgba(67, 139, 108, 0.32), transparent 65%);
+}
