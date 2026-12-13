@@ -1,5 +1,6 @@
 import { ArrowRight, Download, Mail, BookOpen, ExternalLink } from 'lucide-react'
 import { useLang } from '../i18n'
+import { asset } from '../lib/asset'
 
 export default function Hero() {
   const { cv, t } = useLang()
@@ -98,7 +99,7 @@ export default function Hero() {
             <div className="relative border border-white/15 p-2.5">
               <div className="relative aspect-[4/5] overflow-hidden bg-forest/25">
                 <img
-                  src="/naceur-el-ayeb-portfolio/images/photo_naceur.jpeg"
+                  src={asset('/images/photo_naceur.jpeg')}
                   alt={t.hero.portraitAlt}
                   className="h-full w-full object-cover object-[center_18%]"
                 />

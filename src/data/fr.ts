@@ -3,6 +3,7 @@
  * Same facts as cv.ts, expressed in French. Nothing is added.
  * Publication citations, thesis titles and Arabic titles stay in their original language.
  */
+import { asset } from '../lib/asset'
 import { oralCommunications as talksEn, publications as pubsEn } from './cv'
 import type {
   LeadershipItem,
@@ -32,7 +33,7 @@ export const profile = {
   orcidUrl: 'https://orcid.org/0000-0001-9869-2065',
   researchGateUrl: 'https://www.researchgate.net/profile/Naceur-El-Ayeb',
   researchGateScore: 'ResearchGate score 14.30 · 20 articles · 661 citations · indice h 07',
-  cvFile: '/cv/naceur-el-ayeb-cv.pdf',
+  cvFile: asset('/cv/naceur-el-ayeb-cv.pdf'),
   yearsExperience: 31,
   intro:
     "Je suis maître-assistant en sciences biologiques à l'Université de Monastir, où je dirige le département des Sciences de l'environnement et de la nutrition à l'ISSAT-Mahdia. Depuis plus de trente ans, mes recherches suivent une même question : comment les plantes répondent à un environnement hostile — sécheresse, salinité, embruns marins pollués et métaux traces — et comment ces connaissances peuvent protéger les écosystèmes littoraux et améliorer la qualité des aliments.",
@@ -544,16 +545,8 @@ export const peerReview = [
 ]
 
 // Photo paths only. No captions: the owner asked for the images alone.
-export const gallery = [
-  '/images/gallery/serre-etudiants.webp',
-  '/images/gallery/crrhab-etudiants.webp',
-  '/images/gallery/salle-etudiants.webp',
-  '/images/gallery/etudiants-manifestation.webp',
-  '/images/gallery/issat-collegues.webp',
-  '/images/gallery/reunion-convention.webp',
-  '/images/gallery/collegues-rencontre.webp',
-  '/images/gallery/stand-issat.webp',
-]
+// Same list as in cv.ts: the paths already carry the base path.
+export { gallery } from './cv'
 
 export const navLinks = [
   { href: '#about', label: 'À propos' },

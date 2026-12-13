@@ -3,6 +3,7 @@
  * Every fact below comes from the attached CV (New CV27.docx).
  * Update this file to update the site. Do not add facts that the CV does not document.
  */
+import { asset } from '../lib/asset'
 
 export const profile = {
   name: "Naceur El Ayeb",
@@ -22,7 +23,7 @@ export const profile = {
   orcidUrl: "https://orcid.org/0000-0001-9869-2065",
   researchGateUrl: "https://www.researchgate.net/profile/Naceur-El-Ayeb",
   researchGateScore: "ResearchGate score 14.30 · 20 articles · 661 citations · H-index 07",
-  cvFile: "/cv/naceur-el-ayeb-cv.pdf",
+  cvFile: asset("/cv/naceur-el-ayeb-cv.pdf"),
   yearsExperience: 31,
   intro:
     "I am an assistant professor of biological sciences at the University of Monastir, where I lead the Department of Environmental Sciences and Nutrition at ISSAT-Mahdia. For more than thirty years my research has followed one question: how plants respond to a hostile environment — drought, salinity, polluted sea spray and trace metals — and how that knowledge can protect coastal ecosystems and improve food quality.",
@@ -1455,7 +1456,7 @@ export const gallery = [
   "/images/gallery/reunion-convention.webp",
   "/images/gallery/collegues-rencontre.webp",
   "/images/gallery/stand-issat.webp",
-]
+].map(asset)
 
 export const navLinks = [
   { href: "#about", label: "About" },
