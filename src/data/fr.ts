@@ -5,6 +5,9 @@
  */
 import { asset } from '../lib/asset'
 import { oralCommunications as talksEn, publications as pubsEn } from './cv'
+
+// The long lists keep the original wording of the CV, so both languages share them.
+export * from './archive'
 import type {
   LeadershipItem,
   ScientificVisit,
@@ -368,7 +371,7 @@ export const teachingStats = [
   { value: '2 521 h', label: 'Cours magistraux' },
   { value: '4 246 h', label: 'Travaux pratiques' },
   { value: '471 h', label: 'Travaux dirigés' },
-  { value: '26', label: 'Cours enseignés' },
+  { value: '41', label: 'Matières enseignées' },
 ]
 
 export const supervision = [

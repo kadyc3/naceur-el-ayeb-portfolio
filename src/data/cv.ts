@@ -5,6 +5,9 @@
  */
 import { asset } from '../lib/asset'
 
+// Long CV lists (events, training, juries, taught subjects) live in their own module.
+export * from './archive'
+
 export const profile = {
   name: "Naceur El Ayeb",
   nameAr: "ناصر بن مصطفى العايب",
@@ -719,7 +722,7 @@ export const teachingStats = [
   { value: "2 521 h", label: "Lectures given" },
   { value: "4 246 h", label: "Practical work" },
   { value: "471 h", label: "Tutorials" },
-  { value: "26", label: "Courses taught" },
+  { value: "41", label: "Subjects taught" },
 ]
 
 export const supervision = [

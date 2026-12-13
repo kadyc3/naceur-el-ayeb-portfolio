@@ -5,7 +5,17 @@ import { ClearButton, SearchField, SortButton, YearSelect } from './ListTools'
 import { Reveal } from './ui'
 export default function Activities() {
   const { cv, t } = useLang()
-  const { academicActivities, memberships, oralCommunications, posters, peerReview, scientificVisits } = cv
+  const {
+    academicActivities,
+    eventParticipations,
+    memberships,
+    oralCommunications,
+    organisedConferences,
+    peerReview,
+    posters,
+    professionalTrainings,
+    scientificVisits,
+  } = cv
 
   const [posterQuery, setPosterQuery] = useState('')
   const [posterYear, setPosterYear] = useState<'all' | number>('all')
@@ -309,6 +319,83 @@ export default function Activities() {
             </ul>
           )}
         </div>
+        <details className="group mt-16 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.activities.events} <span className="text-charcoal/35">({eventParticipations.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.8125rem] leading-relaxed text-charcoal/55">{t.activities.eventsIntro}</p>
+          <p className="mt-1 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {eventParticipations.map((event, index) => (
+              <li key={`${event.year}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="max-w-[26rem] text-[0.8125rem] leading-relaxed text-charcoal/70">
+                    {event.text}
+                  </p>
+                  <span className="font-serif text-[0.8125rem] text-gold">{event.year}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="group mt-12 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.activities.trainings} <span className="text-charcoal/35">({professionalTrainings.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.8125rem] leading-relaxed text-charcoal/55">{t.activities.trainingsIntro}</p>
+          <p className="mt-1 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {professionalTrainings.map((training, index) => (
+              <li key={`${training.year}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="max-w-[26rem] text-[0.8125rem] leading-relaxed text-charcoal/70">
+                    {training.text}
+                  </p>
+                  <span className="font-serif text-[0.8125rem] text-gold">{training.year}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="group mt-12 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.activities.organised} <span className="text-charcoal/35">({organisedConferences.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.8125rem] leading-relaxed text-charcoal/55">{t.activities.organisedIntro}</p>
+          <p className="mt-1 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {organisedConferences.map((item, index) => (
+              <li key={`${item.year}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="max-w-[26rem] text-[0.8125rem] leading-relaxed text-charcoal/70">
+                    {item.text}
+                  </p>
+                  <span className="font-serif text-[0.8125rem] text-gold">{item.year}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   )

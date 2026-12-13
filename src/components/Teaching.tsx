@@ -2,8 +2,17 @@ import { useLang } from '../i18n'
 import { Reveal } from './ui'
 export default function Teaching() {
   const { cv, t } = useLang()
-  const { doctoralSupervision, entrepreneurship, masterSupervision, supervision, teachingGroups, teachingStats } =
-    cv
+  const {
+    courseHandouts,
+    doctoralSupervision,
+    entrepreneurship,
+    examJuries,
+    finalYearProjects,
+    masterSupervision,
+    supervision,
+    taughtSubjects,
+    teachingStats,
+  } = cv
 
   return (
     <section id="teaching" className="bg-white" aria-labelledby="teaching-title">
@@ -42,11 +51,13 @@ export default function Teaching() {
               <h3 className="label mb-7 text-forest">{t.teaching.courses}</h3>
             </Reveal>
             <div className="space-y-8">
-              {teachingGroups.map((group, index) => (
+              {taughtSubjects.map((group, index) => (
                 <Reveal key={group.institution} delay={index * 40}>
                   <div className="border-t border-navy/12 pt-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h4 className="text-[1.05rem] leading-snug text-navy">{group.institution}</h4>
+                      <h4 dir="auto" className="text-[1.05rem] leading-snug text-navy">
+                        {group.institution}
+                      </h4>
                       <span className="font-serif text-[0.8125rem] text-gold">{group.period}</span>
                     </div>
                     <ul className="mt-3 space-y-1.5">
@@ -147,6 +158,81 @@ export default function Teaching() {
             ))}
           </ul>
         </div>
+        <details className="group mt-16 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.teaching.projects} <span className="text-charcoal/35">({finalYearProjects.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {finalYearProjects.map((project, index) => (
+              <li key={`${project.year}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="max-w-[26rem] text-[0.875rem] leading-snug text-navy">{project.text}</p>
+                  <span className="font-serif text-[0.8125rem] text-gold">{project.year}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="group mt-12 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.teaching.juries} <span className="text-charcoal/35">({examJuries.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {examJuries.map((jury, index) => (
+              <li key={`${jury.date}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h4 className="text-[0.9375rem] leading-snug text-navy">{jury.student}</h4>
+                  <span className="font-serif text-[0.8125rem] text-gold">{jury.date}</span>
+                </div>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-charcoal/70 italic">{jury.topic}</p>
+                <p className="mt-1 text-[0.6875rem] tracking-[0.08em] text-charcoal/45 uppercase">
+                  {jury.programme}
+                </p>
+                <p className="mt-1 text-[0.75rem] leading-relaxed text-charcoal/55">{jury.jury}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="group mt-12 border-t border-navy/12 pt-5">
+          <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="label text-forest">
+              {t.teaching.handouts} <span className="text-charcoal/35">({courseHandouts.length})</span>
+            </h3>
+            <span className="text-[0.75rem] tracking-wide text-charcoal/45">
+              <span className="group-open:hidden">{t.archive.show}</span>
+              <span className="hidden group-open:inline">{t.archive.hide}</span>
+            </span>
+          </summary>
+          <p className="mt-3 text-[0.75rem] leading-relaxed text-charcoal/45">{t.archive.note}</p>
+          <ul className="mt-4 grid gap-x-12 lg:grid-cols-2">
+            {courseHandouts.map((item, index) => (
+              <li key={`${item.year}-${index}`} className="border-b border-navy/10 py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="max-w-[26rem] text-[0.8125rem] leading-relaxed text-charcoal/70">
+                    {item.text}
+                  </p>
+                  <span className="font-serif text-[0.8125rem] text-gold">{item.year}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   )

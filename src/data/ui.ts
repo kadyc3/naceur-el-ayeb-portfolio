@@ -94,14 +94,24 @@ const en = {
     eyebrow: "Teaching",
     title: "Teaching and academic supervision",
     intro:
-      "Twenty-six courses taught across four universities, from first-year biology to specialised Master's programmes in ecotoxicology, waste management and food technology.",
-    courses: "Courses by institution",
+      "Forty-one subjects taught across five institutions, from first-year biology to specialised Master's programmes in ecotoxicology, waste management and food technology.",
+    courses: "Subjects by institution",
     supervision: "Supervision",
     doctoral: "Doctoral co-supervision",
     masters: "Master's dissertations",
     mastersCount: (n: number) => `${n} dissertations · 2003 – 2027`,
     see: "Student entrepreneurship (SEE)",
     seeCount: (n: number) => `${n} projects supervised · 2023 – 2025`,
+    projects: "Final-year projects supervised",
+    projectsCount: (n: number) => `${n} projects · 1999 – 2027`,
+    juries: "Examination boards and juries",
+    juriesCount: (n: number) => `${n} juries · 2003 – 2027`,
+    handouts: "Course handouts and textbooks",
+  },
+  archive: {
+    show: "Show the full list",
+    hide: "Hide the list",
+    note: "Entries keep the wording and the original language of the curriculum vitae.",
   },
   leadership: {
     eyebrow: "Leadership",
@@ -157,6 +167,15 @@ const en = {
       empty: "No visit matches this search.",
       resetFilters: "Reset filters",
     },
+    events: "Conferences, seminars and events attended",
+    eventsIntro:
+      "Congresses, study days, webinars and institutional ceremonies followed since 1994.",
+    trainings: "Professional development and training",
+    trainingsIntro:
+      "Continuing-education courses, workshops and boot camps completed since 1993.",
+    organised: "Conferences and training organised",
+    organisedIntro:
+      "Congresses, study days, competitions and training courses organised at ISSAT-Mahdia and with its partners.",
   },
   gallery: {
     eyebrow: "Gallery",
@@ -295,14 +314,24 @@ const fr: Ui = {
     eyebrow: "Enseignement",
     title: "Enseignement et encadrement académique",
     intro:
-      "Vingt-six cours enseignés dans quatre universités, de la biologie de première année aux masters spécialisés en écotoxicologie, gestion des déchets et technologie alimentaire.",
-    courses: "Cours par établissement",
+      "Quarante et une matières enseignées dans cinq établissements, de la biologie de première année aux masters spécialisés en écotoxicologie, gestion des déchets et technologie alimentaire.",
+    courses: "Matières par établissement",
     supervision: "Encadrement",
     doctoral: "Co-encadrement doctoral",
     masters: "Mémoires de master",
     mastersCount: (n: number) => `${n} mémoires · 2003 – 2027`,
     see: "Entrepreneuriat étudiant (SEE)",
     seeCount: (n: number) => `${n} projets encadrés · 2023 – 2025`,
+    projects: "Projets de fin d'études encadrés",
+    projectsCount: (n: number) => `${n} projets · 1999 – 2027`,
+    juries: "Jurys d'examen",
+    juriesCount: (n: number) => `${n} jurys · 2003 – 2027`,
+    handouts: "Polycopiés et supports de cours",
+  },
+  archive: {
+    show: "Afficher la liste complète",
+    hide: "Masquer la liste",
+    note: "Les entrées conservent la formulation et la langue d'origine du curriculum vitae.",
   },
   leadership: {
     eyebrow: "Direction",
@@ -358,6 +387,15 @@ const fr: Ui = {
       empty: "Aucune visite ne correspond à cette recherche.",
       resetFilters: "Réinitialiser les filtres",
     },
+    events: "Congrès, séminaires et événements suivis",
+    eventsIntro:
+      "Congrès, journées d'étude, webinaires et cérémonies institutionnelles suivis depuis 1994.",
+    trainings: "Formations de perfectionnement",
+    trainingsIntro:
+      "Formations continues, ateliers et boot camps suivis depuis 1993.",
+    organised: "Conférences et formations organisées",
+    organisedIntro:
+      "Congrès, journées d'étude, concours et formations organisées à l'ISSAT-Mahdia et avec ses partenaires.",
   },
   gallery: {
     eyebrow: "Galerie",
