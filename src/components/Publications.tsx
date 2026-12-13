@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Search, X, ExternalLink, ArrowUpDown, Award, FileText } from 'lucide-react'
+import { ExternalLink, Award, FileText } from 'lucide-react'
 import type { PublicationType } from '../data/cv'
 import { useLang } from '../i18n'
+import { normalize } from '../lib/search'
+import { ClearButton, SearchField, SortButton, YearSelect } from './ListTools'
 import { Reveal } from './ui'
 
 export default function Publications() {
@@ -17,18 +19,24 @@ export default function Publications() {
 
   const [query, setQuery] = useState('')
   const [type, setType] = useState<'all' | PublicationType>('all')
+  const [year, setYear] = useState<'all' | number>('all')
   const [newestFirst, setNewestFirst] = useState(true)
 
+  const years = useMemo(
+    () => Array.from(new Set(publications.map((pub) => pub.year))).sort((a, b) => b - a),
+    [publications],
+  )
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = normalize(query.trim())
     return publications
       .filter((pub) => (type === 'all' ? true : pub.type === type))
+      .filter((pub) => (year === 'all' ? true : pub.year === year))
       .filter((pub) => {
         if (!q) return true
-        return [pub.title, pub.authors, pub.venue, String(pub.year), pub.details ?? '']
-          .join(' ')
-          .toLowerCase()
-          .includes(q)
+        return normalize(
+          [pub.title, pub.authors, pub.venue, String(pub.year), pub.details ?? ''].join(' '),
+        ).includes(q)
       })
       .sort((a, b) => {
         const weight = (p: typeof a) => (p.type === 'forthcoming' ? 1 : 0)
@@ -36,7 +44,15 @@ export default function Publications() {
         if (weight(a) !== weight(b)) return weight(a) - weight(b)
         return newestFirst ? b.id - a.id : a.id - b.id
       })
-  }, [query, type, newestFirst])
+  }, [query, type, year, newestFirst])
+
+  const filtersActive = query.trim() !== '' || type !== 'all' || year !== 'all'
+
+  const clearFilters = () => {
+    setQuery('')
+    setType('all')
+    setYear('all')
+  }
 
   return (
     <section id="publications" className="bg-white" aria-labelledby="publications-title">
@@ -86,45 +102,37 @@ export default function Publications() {
               })}
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="relative">
-                <label htmlFor="pub-search" className="sr-only">
-                  {t.publications.searchLabel}
-                </label>
-                <Search
-                  size={15}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-charcoal/40"
-                />
-                <input
-                  id="pub-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.publications.searchPlaceholder}
-                  className="w-full min-w-0 border border-navy/15 bg-ivory/60 py-2.5 pr-9 pl-9 text-[0.8125rem] text-charcoal placeholder:text-charcoal/40 focus:border-navy/40 focus:bg-white focus:outline-none sm:w-80"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery('')}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-charcoal/40 hover:text-navy"
-                    aria-label={t.publications.clear}
-                  >
-                    <X size={15} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setNewestFirst((v) => !v)}
-                aria-label={t.publications.sortAria(newestFirst)}
-                className="inline-flex items-center gap-2 border border-navy/15 px-3.5 py-2.5 text-[0.75rem] font-medium tracking-[0.04em] text-navy transition-colors hover:border-navy/40 hover:bg-navy/5"
-              >
-                <ArrowUpDown size={14} strokeWidth={1.75} aria-hidden="true" />
-                {newestFirst ? t.publications.newestFirst : t.publications.oldestFirst}
-              </button>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <SearchField
+                id="pub-search"
+                label={t.publications.searchLabel}
+                placeholder={t.publications.searchPlaceholder}
+                value={query}
+                onChange={setQuery}
+                clearLabel={t.publications.clear}
+                className="w-full sm:w-56 lg:w-64"
+              />
+              <YearSelect
+                id="pub-year"
+                label={t.publications.yearLabel}
+                allLabel={t.publications.yearAll}
+                value={year}
+                years={years}
+                onChange={setYear}
+                className="w-full sm:w-36"
+              />
+              <SortButton
+                newestFirst={newestFirst}
+                onToggle={() => setNewestFirst((v) => !v)}
+                labelNewest={t.publications.newestFirst}
+                labelOldest={t.publications.oldestFirst}
+                ariaLabel={t.publications.sortAria(newestFirst)}
+              />
+              <ClearButton
+                onClick={clearFilters}
+                label={t.publications.clearAll}
+                disabled={!filtersActive}
+              />
             </div>
           </div>
         </Reveal>
@@ -138,10 +146,7 @@ export default function Publications() {
             <p className="font-serif text-xl text-navy">{t.publications.empty}</p>
             <button
               type="button"
-              onClick={() => {
-                setQuery('')
-                setType('all')
-              }}
+              onClick={clearFilters}
               className="mt-4 text-[0.8125rem] text-forest underline decoration-gold/60 underline-offset-4 hover:text-navy"
             >
               {t.publications.resetFilters}

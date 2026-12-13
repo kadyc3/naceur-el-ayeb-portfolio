@@ -1,8 +1,42 @@
+import { useMemo, useState } from 'react'
 import { useLang } from '../i18n'
+import { normalize } from '../lib/search'
+import { ClearButton, SearchField, SortButton, YearSelect } from './ListTools'
 import { Reveal } from './ui'
 export default function Activities() {
   const { cv, t } = useLang()
   const { academicActivities, memberships, oralCommunications, posters, peerReview } = cv
+
+  const [posterQuery, setPosterQuery] = useState('')
+  const [posterYear, setPosterYear] = useState<'all' | number>('all')
+  const [posterNewestFirst, setPosterNewestFirst] = useState(true)
+
+  const posterYears = useMemo(
+    () => Array.from(new Set(posters.map((poster) => poster.year))).sort((a, b) => b - a),
+    [posters],
+  )
+
+  const visiblePosters = useMemo(() => {
+    const q = normalize(posterQuery.trim())
+    return posters
+      .filter((poster) => (posterYear === 'all' ? true : poster.year === posterYear))
+      .filter((poster) => {
+        if (!q) return true
+        return normalize(
+          [poster.title, poster.authors ?? '', poster.event, poster.place, String(poster.year)].join(
+            ' ',
+          ),
+        ).includes(q)
+      })
+      .sort((a, b) => (posterNewestFirst ? b.year - a.year : a.year - b.year))
+  }, [posters, posterQuery, posterYear, posterNewestFirst])
+
+  const posterFiltersActive = posterQuery.trim() !== '' || posterYear !== 'all'
+
+  const clearPosterFilters = () => {
+    setPosterQuery('')
+    setPosterYear('all')
+  }
 
   return (
     <section id="activities" className="texture bg-ivory" aria-labelledby="activities-title">
@@ -65,13 +99,63 @@ export default function Activities() {
             </ol>
 
             <Reveal delay={40}>
-              <h3 className="label mt-14 mb-6 flex items-baseline gap-2 text-forest">
+              <h3 className="label mt-14 mb-4 flex items-baseline gap-2 text-forest">
                 {t.activities.posters}
                 <span className="text-charcoal/35">({posters.length})</span>
               </h3>
             </Reveal>
+
+            <div className="flex flex-col gap-3 border-y border-navy/12 py-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <SearchField
+                id="poster-search"
+                label={t.activities.posterTools.searchLabel}
+                placeholder={t.activities.posterTools.searchPlaceholder}
+                value={posterQuery}
+                onChange={setPosterQuery}
+                clearLabel={t.activities.posterTools.clearSearch}
+                className="w-full sm:w-56"
+              />
+              <YearSelect
+                id="poster-year"
+                label={t.activities.posterTools.yearLabel}
+                allLabel={t.activities.posterTools.yearAll}
+                value={posterYear}
+                years={posterYears}
+                onChange={setPosterYear}
+                className="w-full sm:w-32"
+              />
+              <SortButton
+                newestFirst={posterNewestFirst}
+                onToggle={() => setPosterNewestFirst((v) => !v)}
+                labelNewest={t.activities.posterTools.newestFirst}
+                labelOldest={t.activities.posterTools.oldestFirst}
+                ariaLabel={t.activities.posterTools.sortAria(posterNewestFirst)}
+              />
+              <ClearButton
+                onClick={clearPosterFilters}
+                label={t.activities.posterTools.clearAll}
+                disabled={!posterFiltersActive}
+              />
+            </div>
+
+            <p className="mt-3 mb-5 text-[0.75rem] tracking-wide text-charcoal/45" role="status" aria-live="polite">
+              {t.activities.posterTools.count(visiblePosters.length, posterQuery)}
+            </p>
+
+            {visiblePosters.length === 0 ? (
+              <div className="border border-dashed border-navy/20 px-6 py-12 text-center">
+                <p className="font-serif text-lg text-navy">{t.activities.posterTools.empty}</p>
+                <button
+                  type="button"
+                  onClick={clearPosterFilters}
+                  className="mt-3 text-[0.8125rem] text-forest underline decoration-gold/60 underline-offset-4 hover:text-navy"
+                >
+                  {t.activities.posterTools.resetFilters}
+                </button>
+              </div>
+            ) : (
             <ol className="border-t border-navy/12">
-              {posters.map((poster, index) => (
+              {visiblePosters.map((poster, index) => (
                 <Reveal as="li" key={`${poster.year}-${index}`} delay={Math.min(index, 6) * 20}>
                   <article className="grid gap-2 border-b border-navy/10 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-5">
                     <span className="font-serif text-[0.9375rem] text-gold">{poster.year}</span>
@@ -89,6 +173,7 @@ export default function Activities() {
                 </Reveal>
               ))}
             </ol>
+            )}
           </div>
 
           <div className="lg:col-span-4">
